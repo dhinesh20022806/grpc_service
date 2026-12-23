@@ -10,8 +10,26 @@ message GiveServersRequest {
     string objectID = 1;
 }
 
+
+enum ServerStatus {
+    SERVER_STATUS_DOWN = 0;
+    SERVER_STATUS_RUNNING = 1;
+}
+
+enum ServerDesignation {
+    SERVER_LEADER = 0;
+    SERVER_FOLLOWER = 1;
+}
+
+message Servers {
+    string NodeAddress = 1;
+    ServerDesignation Designation = 2;
+    ServerStatus Status = 3;
+}
+
+
 message GiveServersResponse {
-    repeated string servers = 1;
+    repeated Servers server = 1;
     int64 publicHash = 2;
 }
 

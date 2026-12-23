@@ -24,7 +24,7 @@ message GetObjectResponse {
 message StoreObjectRequest {
     string object_id = 1;
     bytes data = 2;
-    optional string object_public_hash = 3;
+    optional int64 object_public_hash = 3;
 }
 
 message StoreObjectResponse {
