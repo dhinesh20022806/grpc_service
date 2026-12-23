@@ -209,7 +209,7 @@ type StoreObjectRequest struct {
 	state            protoimpl.MessageState `protogen:"open.v1"`
 	ObjectId         string                 `protobuf:"bytes,1,opt,name=object_id,json=objectId,proto3" json:"object_id,omitempty"`
 	Data             []byte                 `protobuf:"bytes,2,opt,name=data,proto3" json:"data,omitempty"`
-	ObjectPublicHash *string                `protobuf:"bytes,3,opt,name=object_public_hash,json=objectPublicHash,proto3,oneof" json:"object_public_hash,omitempty"`
+	ObjectPublicHash *int64                 `protobuf:"varint,3,opt,name=object_public_hash,json=objectPublicHash,proto3,oneof" json:"object_public_hash,omitempty"`
 	unknownFields    protoimpl.UnknownFields
 	sizeCache        protoimpl.SizeCache
 }
@@ -258,11 +258,11 @@ func (x *StoreObjectRequest) GetData() []byte {
 	return nil
 }
 
-func (x *StoreObjectRequest) GetObjectPublicHash() string {
+func (x *StoreObjectRequest) GetObjectPublicHash() int64 {
 	if x != nil && x.ObjectPublicHash != nil {
 		return *x.ObjectPublicHash
 	}
-	return ""
+	return 0
 }
 
 type StoreObjectResponse struct {
@@ -327,7 +327,7 @@ const file_object_proto_rawDesc = "" +
 	"\x12StoreObjectRequest\x12\x1b\n" +
 	"\tobject_id\x18\x01 \x01(\tR\bobjectId\x12\x12\n" +
 	"\x04data\x18\x02 \x01(\fR\x04data\x121\n" +
-	"\x12object_public_hash\x18\x03 \x01(\tH\x00R\x10objectPublicHash\x88\x01\x01B\x15\n" +
+	"\x12object_public_hash\x18\x03 \x01(\x03H\x00R\x10objectPublicHash\x88\x01\x01B\x15\n" +
 	"\x13_object_public_hash\"2\n" +
 	"\x13StoreObjectResponse\x12\x1b\n" +
 	"\tobject_id\x18\x01 \x01(\tR\bobjectId2\xdb\x01\n" +

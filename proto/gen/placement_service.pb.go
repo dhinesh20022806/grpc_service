@@ -21,6 +21,98 @@ const (
 	_ = protoimpl.EnforceVersion(protoimpl.MaxVersion - 20)
 )
 
+type ServerStatus int32
+
+const (
+	ServerStatus_SERVER_STATUS_DOWN    ServerStatus = 0
+	ServerStatus_SERVER_STATUS_RUNNING ServerStatus = 1
+)
+
+// Enum value maps for ServerStatus.
+var (
+	ServerStatus_name = map[int32]string{
+		0: "SERVER_STATUS_DOWN",
+		1: "SERVER_STATUS_RUNNING",
+	}
+	ServerStatus_value = map[string]int32{
+		"SERVER_STATUS_DOWN":    0,
+		"SERVER_STATUS_RUNNING": 1,
+	}
+)
+
+func (x ServerStatus) Enum() *ServerStatus {
+	p := new(ServerStatus)
+	*p = x
+	return p
+}
+
+func (x ServerStatus) String() string {
+	return protoimpl.X.EnumStringOf(x.Descriptor(), protoreflect.EnumNumber(x))
+}
+
+func (ServerStatus) Descriptor() protoreflect.EnumDescriptor {
+	return file_placement_service_proto_enumTypes[0].Descriptor()
+}
+
+func (ServerStatus) Type() protoreflect.EnumType {
+	return &file_placement_service_proto_enumTypes[0]
+}
+
+func (x ServerStatus) Number() protoreflect.EnumNumber {
+	return protoreflect.EnumNumber(x)
+}
+
+// Deprecated: Use ServerStatus.Descriptor instead.
+func (ServerStatus) EnumDescriptor() ([]byte, []int) {
+	return file_placement_service_proto_rawDescGZIP(), []int{0}
+}
+
+type ServerDesignation int32
+
+const (
+	ServerDesignation_SERVER_LEADER   ServerDesignation = 0
+	ServerDesignation_SERVER_FOLLOWER ServerDesignation = 1
+)
+
+// Enum value maps for ServerDesignation.
+var (
+	ServerDesignation_name = map[int32]string{
+		0: "SERVER_LEADER",
+		1: "SERVER_FOLLOWER",
+	}
+	ServerDesignation_value = map[string]int32{
+		"SERVER_LEADER":   0,
+		"SERVER_FOLLOWER": 1,
+	}
+)
+
+func (x ServerDesignation) Enum() *ServerDesignation {
+	p := new(ServerDesignation)
+	*p = x
+	return p
+}
+
+func (x ServerDesignation) String() string {
+	return protoimpl.X.EnumStringOf(x.Descriptor(), protoreflect.EnumNumber(x))
+}
+
+func (ServerDesignation) Descriptor() protoreflect.EnumDescriptor {
+	return file_placement_service_proto_enumTypes[1].Descriptor()
+}
+
+func (ServerDesignation) Type() protoreflect.EnumType {
+	return &file_placement_service_proto_enumTypes[1]
+}
+
+func (x ServerDesignation) Number() protoreflect.EnumNumber {
+	return protoreflect.EnumNumber(x)
+}
+
+// Deprecated: Use ServerDesignation.Descriptor instead.
+func (ServerDesignation) EnumDescriptor() ([]byte, []int) {
+	return file_placement_service_proto_rawDescGZIP(), []int{1}
+}
+
 type GiveServersRequest struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	ObjectID      string                 `protobuf:"bytes,1,opt,name=objectID,proto3" json:"objectID,omitempty"`
@@ -65,9 +157,69 @@ func (x *GiveServersRequest) GetObjectID() string {
 	return ""
 }
 
+type Servers struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	NodeAddress   string                 `protobuf:"bytes,1,opt,name=NodeAddress,proto3" json:"NodeAddress,omitempty"`
+	Designation   ServerDesignation      `protobuf:"varint,2,opt,name=Designation,proto3,enum=placementservice.ServerDesignation" json:"Designation,omitempty"`
+	Status        ServerStatus           `protobuf:"varint,3,opt,name=Status,proto3,enum=placementservice.ServerStatus" json:"Status,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *Servers) Reset() {
+	*x = Servers{}
+	mi := &file_placement_service_proto_msgTypes[1]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *Servers) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*Servers) ProtoMessage() {}
+
+func (x *Servers) ProtoReflect() protoreflect.Message {
+	mi := &file_placement_service_proto_msgTypes[1]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use Servers.ProtoReflect.Descriptor instead.
+func (*Servers) Descriptor() ([]byte, []int) {
+	return file_placement_service_proto_rawDescGZIP(), []int{1}
+}
+
+func (x *Servers) GetNodeAddress() string {
+	if x != nil {
+		return x.NodeAddress
+	}
+	return ""
+}
+
+func (x *Servers) GetDesignation() ServerDesignation {
+	if x != nil {
+		return x.Designation
+	}
+	return ServerDesignation_SERVER_LEADER
+}
+
+func (x *Servers) GetStatus() ServerStatus {
+	if x != nil {
+		return x.Status
+	}
+	return ServerStatus_SERVER_STATUS_DOWN
+}
+
 type GiveServersResponse struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
-	Servers       []string               `protobuf:"bytes,1,rep,name=servers,proto3" json:"servers,omitempty"`
+	Server        []*Servers             `protobuf:"bytes,1,rep,name=server,proto3" json:"server,omitempty"`
 	PublicHash    int64                  `protobuf:"varint,2,opt,name=publicHash,proto3" json:"publicHash,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
@@ -75,7 +227,7 @@ type GiveServersResponse struct {
 
 func (x *GiveServersResponse) Reset() {
 	*x = GiveServersResponse{}
-	mi := &file_placement_service_proto_msgTypes[1]
+	mi := &file_placement_service_proto_msgTypes[2]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -87,7 +239,7 @@ func (x *GiveServersResponse) String() string {
 func (*GiveServersResponse) ProtoMessage() {}
 
 func (x *GiveServersResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_placement_service_proto_msgTypes[1]
+	mi := &file_placement_service_proto_msgTypes[2]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -100,12 +252,12 @@ func (x *GiveServersResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GiveServersResponse.ProtoReflect.Descriptor instead.
 func (*GiveServersResponse) Descriptor() ([]byte, []int) {
-	return file_placement_service_proto_rawDescGZIP(), []int{1}
+	return file_placement_service_proto_rawDescGZIP(), []int{2}
 }
 
-func (x *GiveServersResponse) GetServers() []string {
+func (x *GiveServersResponse) GetServer() []*Servers {
 	if x != nil {
-		return x.Servers
+		return x.Server
 	}
 	return nil
 }
@@ -123,12 +275,22 @@ const file_placement_service_proto_rawDesc = "" +
 	"\n" +
 	"\x17placement_service.proto\x12\x10placementservice\"0\n" +
 	"\x12GiveServersRequest\x12\x1a\n" +
-	"\bobjectID\x18\x01 \x01(\tR\bobjectID\"O\n" +
-	"\x13GiveServersResponse\x12\x18\n" +
-	"\aservers\x18\x01 \x03(\tR\aservers\x12\x1e\n" +
+	"\bobjectID\x18\x01 \x01(\tR\bobjectID\"\xaa\x01\n" +
+	"\aServers\x12 \n" +
+	"\vNodeAddress\x18\x01 \x01(\tR\vNodeAddress\x12E\n" +
+	"\vDesignation\x18\x02 \x01(\x0e2#.placementservice.ServerDesignationR\vDesignation\x126\n" +
+	"\x06Status\x18\x03 \x01(\x0e2\x1e.placementservice.ServerStatusR\x06Status\"h\n" +
+	"\x13GiveServersResponse\x121\n" +
+	"\x06server\x18\x01 \x03(\v2\x19.placementservice.ServersR\x06server\x12\x1e\n" +
 	"\n" +
 	"publicHash\x18\x02 \x01(\x03R\n" +
-	"publicHash2o\n" +
+	"publicHash*A\n" +
+	"\fServerStatus\x12\x16\n" +
+	"\x12SERVER_STATUS_DOWN\x10\x00\x12\x19\n" +
+	"\x15SERVER_STATUS_RUNNING\x10\x01*;\n" +
+	"\x11ServerDesignation\x12\x11\n" +
+	"\rSERVER_LEADER\x10\x00\x12\x13\n" +
+	"\x0fSERVER_FOLLOWER\x10\x012o\n" +
 	"\x11GiveServerService\x12Z\n" +
 	"\vGiveServers\x12$.placementservice.GiveServersRequest\x1a%.placementservice.GiveServersResponseB9Z7github.com/dhinesh20022806/grpc_service/proto/gen;genpbb\x06proto3"
 
@@ -144,19 +306,26 @@ func file_placement_service_proto_rawDescGZIP() []byte {
 	return file_placement_service_proto_rawDescData
 }
 
-var file_placement_service_proto_msgTypes = make([]protoimpl.MessageInfo, 2)
+var file_placement_service_proto_enumTypes = make([]protoimpl.EnumInfo, 2)
+var file_placement_service_proto_msgTypes = make([]protoimpl.MessageInfo, 3)
 var file_placement_service_proto_goTypes = []any{
-	(*GiveServersRequest)(nil),  // 0: placementservice.GiveServersRequest
-	(*GiveServersResponse)(nil), // 1: placementservice.GiveServersResponse
+	(ServerStatus)(0),           // 0: placementservice.ServerStatus
+	(ServerDesignation)(0),      // 1: placementservice.ServerDesignation
+	(*GiveServersRequest)(nil),  // 2: placementservice.GiveServersRequest
+	(*Servers)(nil),             // 3: placementservice.Servers
+	(*GiveServersResponse)(nil), // 4: placementservice.GiveServersResponse
 }
 var file_placement_service_proto_depIdxs = []int32{
-	0, // 0: placementservice.GiveServerService.GiveServers:input_type -> placementservice.GiveServersRequest
-	1, // 1: placementservice.GiveServerService.GiveServers:output_type -> placementservice.GiveServersResponse
-	1, // [1:2] is the sub-list for method output_type
-	0, // [0:1] is the sub-list for method input_type
-	0, // [0:0] is the sub-list for extension type_name
-	0, // [0:0] is the sub-list for extension extendee
-	0, // [0:0] is the sub-list for field type_name
+	1, // 0: placementservice.Servers.Designation:type_name -> placementservice.ServerDesignation
+	0, // 1: placementservice.Servers.Status:type_name -> placementservice.ServerStatus
+	3, // 2: placementservice.GiveServersResponse.server:type_name -> placementservice.Servers
+	2, // 3: placementservice.GiveServerService.GiveServers:input_type -> placementservice.GiveServersRequest
+	4, // 4: placementservice.GiveServerService.GiveServers:output_type -> placementservice.GiveServersResponse
+	4, // [4:5] is the sub-list for method output_type
+	3, // [3:4] is the sub-list for method input_type
+	3, // [3:3] is the sub-list for extension type_name
+	3, // [3:3] is the sub-list for extension extendee
+	0, // [0:3] is the sub-list for field type_name
 }
 
 func init() { file_placement_service_proto_init() }
@@ -169,13 +338,14 @@ func file_placement_service_proto_init() {
 		File: protoimpl.DescBuilder{
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_placement_service_proto_rawDesc), len(file_placement_service_proto_rawDesc)),
-			NumEnums:      0,
-			NumMessages:   2,
+			NumEnums:      2,
+			NumMessages:   3,
 			NumExtensions: 0,
 			NumServices:   1,
 		},
 		GoTypes:           file_placement_service_proto_goTypes,
 		DependencyIndexes: file_placement_service_proto_depIdxs,
+		EnumInfos:         file_placement_service_proto_enumTypes,
 		MessageInfos:      file_placement_service_proto_msgTypes,
 	}.Build()
 	File_placement_service_proto = out.File
