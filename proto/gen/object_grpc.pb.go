@@ -2,7 +2,7 @@
 // versions:
 // - protoc-gen-go-grpc v1.6.2
 // - protoc             v7.36.2
-// source: object/object.proto
+// source: object.proto
 
 package genpb
 
@@ -193,5 +193,5 @@ var ObjectService_ServiceDesc = grpc.ServiceDesc{
 		},
 	},
 	Streams:  []grpc.StreamDesc{},
-	Metadata: "object/object.proto",
+	Metadata: "object.proto",
 }

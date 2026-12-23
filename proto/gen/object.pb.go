@@ -2,7 +2,7 @@
 // versions:
 // 	protoc-gen-go v1.36.12
 // 	protoc        v7.36.2
-// source: object/object.proto
+// source: object.proto
 
 package genpb
 
@@ -30,7 +30,7 @@ type PutObjectRequest struct {
 
 func (x *PutObjectRequest) Reset() {
 	*x = PutObjectRequest{}
-	mi := &file_object_object_proto_msgTypes[0]
+	mi := &file_object_proto_msgTypes[0]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -42,7 +42,7 @@ func (x *PutObjectRequest) String() string {
 func (*PutObjectRequest) ProtoMessage() {}
 
 func (x *PutObjectRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_object_object_proto_msgTypes[0]
+	mi := &file_object_proto_msgTypes[0]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -55,7 +55,7 @@ func (x *PutObjectRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PutObjectRequest.ProtoReflect.Descriptor instead.
 func (*PutObjectRequest) Descriptor() ([]byte, []int) {
-	return file_object_object_proto_rawDescGZIP(), []int{0}
+	return file_object_proto_rawDescGZIP(), []int{0}
 }
 
 func (x *PutObjectRequest) GetData() []byte {
@@ -66,15 +66,16 @@ func (x *PutObjectRequest) GetData() []byte {
 }
 
 type PutObjectResponse struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	ObjectId      string                 `protobuf:"bytes,1,opt,name=object_id,json=objectId,proto3" json:"object_id,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
+	state            protoimpl.MessageState `protogen:"open.v1"`
+	ObjectId         string                 `protobuf:"bytes,1,opt,name=object_id,json=objectId,proto3" json:"object_id,omitempty"`
+	ObjectPublicHash *string                `protobuf:"bytes,2,opt,name=object_public_hash,json=objectPublicHash,proto3,oneof" json:"object_public_hash,omitempty"`
+	unknownFields    protoimpl.UnknownFields
+	sizeCache        protoimpl.SizeCache
 }
 
 func (x *PutObjectResponse) Reset() {
 	*x = PutObjectResponse{}
-	mi := &file_object_object_proto_msgTypes[1]
+	mi := &file_object_proto_msgTypes[1]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -86,7 +87,7 @@ func (x *PutObjectResponse) String() string {
 func (*PutObjectResponse) ProtoMessage() {}
 
 func (x *PutObjectResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_object_object_proto_msgTypes[1]
+	mi := &file_object_proto_msgTypes[1]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -99,12 +100,19 @@ func (x *PutObjectResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PutObjectResponse.ProtoReflect.Descriptor instead.
 func (*PutObjectResponse) Descriptor() ([]byte, []int) {
-	return file_object_object_proto_rawDescGZIP(), []int{1}
+	return file_object_proto_rawDescGZIP(), []int{1}
 }
 
 func (x *PutObjectResponse) GetObjectId() string {
 	if x != nil {
 		return x.ObjectId
+	}
+	return ""
+}
+
+func (x *PutObjectResponse) GetObjectPublicHash() string {
+	if x != nil && x.ObjectPublicHash != nil {
+		return *x.ObjectPublicHash
 	}
 	return ""
 }
@@ -118,7 +126,7 @@ type GetObjectRequest struct {
 
 func (x *GetObjectRequest) Reset() {
 	*x = GetObjectRequest{}
-	mi := &file_object_object_proto_msgTypes[2]
+	mi := &file_object_proto_msgTypes[2]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -130,7 +138,7 @@ func (x *GetObjectRequest) String() string {
 func (*GetObjectRequest) ProtoMessage() {}
 
 func (x *GetObjectRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_object_object_proto_msgTypes[2]
+	mi := &file_object_proto_msgTypes[2]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -143,7 +151,7 @@ func (x *GetObjectRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetObjectRequest.ProtoReflect.Descriptor instead.
 func (*GetObjectRequest) Descriptor() ([]byte, []int) {
-	return file_object_object_proto_rawDescGZIP(), []int{2}
+	return file_object_proto_rawDescGZIP(), []int{2}
 }
 
 func (x *GetObjectRequest) GetObjectId() string {
@@ -162,7 +170,7 @@ type GetObjectResponse struct {
 
 func (x *GetObjectResponse) Reset() {
 	*x = GetObjectResponse{}
-	mi := &file_object_object_proto_msgTypes[3]
+	mi := &file_object_proto_msgTypes[3]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -174,7 +182,7 @@ func (x *GetObjectResponse) String() string {
 func (*GetObjectResponse) ProtoMessage() {}
 
 func (x *GetObjectResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_object_object_proto_msgTypes[3]
+	mi := &file_object_proto_msgTypes[3]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -187,7 +195,7 @@ func (x *GetObjectResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetObjectResponse.ProtoReflect.Descriptor instead.
 func (*GetObjectResponse) Descriptor() ([]byte, []int) {
-	return file_object_object_proto_rawDescGZIP(), []int{3}
+	return file_object_proto_rawDescGZIP(), []int{3}
 }
 
 func (x *GetObjectResponse) GetData() []byte {
@@ -207,7 +215,7 @@ type StoreObjectRequest struct {
 
 func (x *StoreObjectRequest) Reset() {
 	*x = StoreObjectRequest{}
-	mi := &file_object_object_proto_msgTypes[4]
+	mi := &file_object_proto_msgTypes[4]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -219,7 +227,7 @@ func (x *StoreObjectRequest) String() string {
 func (*StoreObjectRequest) ProtoMessage() {}
 
 func (x *StoreObjectRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_object_object_proto_msgTypes[4]
+	mi := &file_object_proto_msgTypes[4]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -232,7 +240,7 @@ func (x *StoreObjectRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use StoreObjectRequest.ProtoReflect.Descriptor instead.
 func (*StoreObjectRequest) Descriptor() ([]byte, []int) {
-	return file_object_object_proto_rawDescGZIP(), []int{4}
+	return file_object_proto_rawDescGZIP(), []int{4}
 }
 
 func (x *StoreObjectRequest) GetObjectId() string {
@@ -258,7 +266,7 @@ type StoreObjectResponse struct {
 
 func (x *StoreObjectResponse) Reset() {
 	*x = StoreObjectResponse{}
-	mi := &file_object_object_proto_msgTypes[5]
+	mi := &file_object_proto_msgTypes[5]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -270,7 +278,7 @@ func (x *StoreObjectResponse) String() string {
 func (*StoreObjectResponse) ProtoMessage() {}
 
 func (x *StoreObjectResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_object_object_proto_msgTypes[5]
+	mi := &file_object_proto_msgTypes[5]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -283,7 +291,7 @@ func (x *StoreObjectResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use StoreObjectResponse.ProtoReflect.Descriptor instead.
 func (*StoreObjectResponse) Descriptor() ([]byte, []int) {
-	return file_object_object_proto_rawDescGZIP(), []int{5}
+	return file_object_proto_rawDescGZIP(), []int{5}
 }
 
 func (x *StoreObjectResponse) GetObjectId() string {
@@ -293,15 +301,17 @@ func (x *StoreObjectResponse) GetObjectId() string {
 	return ""
 }
 
-var File_object_object_proto protoreflect.FileDescriptor
+var File_object_proto protoreflect.FileDescriptor
 
-const file_object_object_proto_rawDesc = "" +
+const file_object_proto_rawDesc = "" +
 	"\n" +
-	"\x13object/object.proto\x12\x06object\"&\n" +
+	"\fobject.proto\x12\x06object\"&\n" +
 	"\x10PutObjectRequest\x12\x12\n" +
-	"\x04data\x18\x01 \x01(\fR\x04data\"0\n" +
+	"\x04data\x18\x01 \x01(\fR\x04data\"z\n" +
 	"\x11PutObjectResponse\x12\x1b\n" +
-	"\tobject_id\x18\x01 \x01(\tR\bobjectId\"/\n" +
+	"\tobject_id\x18\x01 \x01(\tR\bobjectId\x121\n" +
+	"\x12object_public_hash\x18\x02 \x01(\tH\x00R\x10objectPublicHash\x88\x01\x01B\x15\n" +
+	"\x13_object_public_hash\"/\n" +
 	"\x10GetObjectRequest\x12\x1b\n" +
 	"\tobject_id\x18\x01 \x01(\tR\bobjectId\"'\n" +
 	"\x11GetObjectResponse\x12\x12\n" +
@@ -317,19 +327,19 @@ const file_object_object_proto_rawDesc = "" +
 	"\vStoreObject\x12\x1a.object.StoreObjectRequest\x1a\x1b.object.StoreObjectResponseB9Z7github.com/dhinesh20022806/grpc_service/proto/gen;genpbb\x06proto3"
 
 var (
-	file_object_object_proto_rawDescOnce sync.Once
-	file_object_object_proto_rawDescData []byte
+	file_object_proto_rawDescOnce sync.Once
+	file_object_proto_rawDescData []byte
 )
 
-func file_object_object_proto_rawDescGZIP() []byte {
-	file_object_object_proto_rawDescOnce.Do(func() {
-		file_object_object_proto_rawDescData = protoimpl.X.CompressGZIP(unsafe.Slice(unsafe.StringData(file_object_object_proto_rawDesc), len(file_object_object_proto_rawDesc)))
+func file_object_proto_rawDescGZIP() []byte {
+	file_object_proto_rawDescOnce.Do(func() {
+		file_object_proto_rawDescData = protoimpl.X.CompressGZIP(unsafe.Slice(unsafe.StringData(file_object_proto_rawDesc), len(file_object_proto_rawDesc)))
 	})
-	return file_object_object_proto_rawDescData
+	return file_object_proto_rawDescData
 }
 
-var file_object_object_proto_msgTypes = make([]protoimpl.MessageInfo, 6)
-var file_object_object_proto_goTypes = []any{
+var file_object_proto_msgTypes = make([]protoimpl.MessageInfo, 6)
+var file_object_proto_goTypes = []any{
 	(*PutObjectRequest)(nil),    // 0: object.PutObjectRequest
 	(*PutObjectResponse)(nil),   // 1: object.PutObjectResponse
 	(*GetObjectRequest)(nil),    // 2: object.GetObjectRequest
@@ -337,7 +347,7 @@ var file_object_object_proto_goTypes = []any{
 	(*StoreObjectRequest)(nil),  // 4: object.StoreObjectRequest
 	(*StoreObjectResponse)(nil), // 5: object.StoreObjectResponse
 }
-var file_object_object_proto_depIdxs = []int32{
+var file_object_proto_depIdxs = []int32{
 	0, // 0: object.ObjectService.PutObject:input_type -> object.PutObjectRequest
 	2, // 1: object.ObjectService.GetObject:input_type -> object.GetObjectRequest
 	4, // 2: object.ObjectService.StoreObject:input_type -> object.StoreObjectRequest
@@ -351,26 +361,27 @@ var file_object_object_proto_depIdxs = []int32{
 	0, // [0:0] is the sub-list for field type_name
 }
 
-func init() { file_object_object_proto_init() }
-func file_object_object_proto_init() {
-	if File_object_object_proto != nil {
+func init() { file_object_proto_init() }
+func file_object_proto_init() {
+	if File_object_proto != nil {
 		return
 	}
+	file_object_proto_msgTypes[1].OneofWrappers = []any{}
 	type x struct{}
 	out := protoimpl.TypeBuilder{
 		File: protoimpl.DescBuilder{
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
-			RawDescriptor: unsafe.Slice(unsafe.StringData(file_object_object_proto_rawDesc), len(file_object_object_proto_rawDesc)),
+			RawDescriptor: unsafe.Slice(unsafe.StringData(file_object_proto_rawDesc), len(file_object_proto_rawDesc)),
 			NumEnums:      0,
 			NumMessages:   6,
 			NumExtensions: 0,
 			NumServices:   1,
 		},
-		GoTypes:           file_object_object_proto_goTypes,
-		DependencyIndexes: file_object_object_proto_depIdxs,
-		MessageInfos:      file_object_object_proto_msgTypes,
+		GoTypes:           file_object_proto_goTypes,
+		DependencyIndexes: file_object_proto_depIdxs,
+		MessageInfos:      file_object_proto_msgTypes,
 	}.Build()
-	File_object_object_proto = out.File
-	file_object_object_proto_goTypes = nil
-	file_object_object_proto_depIdxs = nil
+	File_object_proto = out.File
+	file_object_proto_goTypes = nil
+	file_object_proto_depIdxs = nil
 }

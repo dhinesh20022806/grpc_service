@@ -10,6 +10,7 @@ message PutObjectRequest {
 
 message PutObjectResponse {
     string object_id = 1;
+    optional string object_public_hash = 2;
 }
 
 message GetObjectRequest {
