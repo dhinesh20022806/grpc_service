@@ -1,0 +1,22 @@
+syntax = "proto3";
+
+package placementservice;
+
+
+option go_package = "github.com/dhinesh20022806/grpc_service/proto/gen;genpb";
+
+
+message GiveServersRequest {
+    string objectID = 1;
+}
+
+message GiveServersResponse {
+    repeated string servers = 1;
+    int64 publicHash = 2;
+}
+
+
+service GiveServerService {
+    rpc GiveServers(GiveServersRequest) returns (GiveServersResponse);
+}
+
