@@ -19,14 +19,16 @@ import (
 const _ = grpc.SupportPackageIsVersion9
 
 const (
-	GiveServerService_GiveServers_FullMethodName = "/placementservice.GiveServerService/GiveServers"
+	GiveServerService_WriteServers_FullMethodName = "/placementservice.GiveServerService/WriteServers"
+	GiveServerService_ReadServers_FullMethodName  = "/placementservice.GiveServerService/ReadServers"
 )
 
 // GiveServerServiceClient is the client API for GiveServerService service.
 //
 // For semantics around ctx use and closing/ending streaming RPCs, please refer to https://pkg.go.dev/google.golang.org/grpc/?tab=doc#ClientConn.NewStream.
 type GiveServerServiceClient interface {
-	GiveServers(ctx context.Context, in *GiveServersRequest, opts ...grpc.CallOption) (*GiveServersResponse, error)
+	WriteServers(ctx context.Context, in *WriteRequest, opts ...grpc.CallOption) (*WriteResponse, error)
+	ReadServers(ctx context.Context, in *ReadRequest, opts ...grpc.CallOption) (*ReadResponse, error)
 }
 
 type giveServerServiceClient struct {
@@ -37,10 +39,20 @@ func NewGiveServerServiceClient(cc grpc.ClientConnInterface) GiveServerServiceCl
 	return &giveServerServiceClient{cc}
 }
 
-func (c *giveServerServiceClient) GiveServers(ctx context.Context, in *GiveServersRequest, opts ...grpc.CallOption) (*GiveServersResponse, error) {
+func (c *giveServerServiceClient) WriteServers(ctx context.Context, in *WriteRequest, opts ...grpc.CallOption) (*WriteResponse, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(GiveServersResponse)
-	err := c.cc.Invoke(ctx, GiveServerService_GiveServers_FullMethodName, in, out, cOpts...)
+	out := new(WriteResponse)
+	err := c.cc.Invoke(ctx, GiveServerService_WriteServers_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *giveServerServiceClient) ReadServers(ctx context.Context, in *ReadRequest, opts ...grpc.CallOption) (*ReadResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ReadResponse)
+	err := c.cc.Invoke(ctx, GiveServerService_ReadServers_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
 	}
@@ -51,7 +63,8 @@ func (c *giveServerServiceClient) GiveServers(ctx context.Context, in *GiveServe
 // All implementations must embed UnimplementedGiveServerServiceServer
 // for forward compatibility.
 type GiveServerServiceServer interface {
-	GiveServers(context.Context, *GiveServersRequest) (*GiveServersResponse, error)
+	WriteServers(context.Context, *WriteRequest) (*WriteResponse, error)
+	ReadServers(context.Context, *ReadRequest) (*ReadResponse, error)
 	mustEmbedUnimplementedGiveServerServiceServer()
 }
 
@@ -62,8 +75,11 @@ type GiveServerServiceServer interface {
 // pointer dereference when methods are called.
 type UnimplementedGiveServerServiceServer struct{}
 
-func (UnimplementedGiveServerServiceServer) GiveServers(context.Context, *GiveServersRequest) (*GiveServersResponse, error) {
-	return nil, status.Error(codes.Unimplemented, "method GiveServers not implemented")
+func (UnimplementedGiveServerServiceServer) WriteServers(context.Context, *WriteRequest) (*WriteResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method WriteServers not implemented")
+}
+func (UnimplementedGiveServerServiceServer) ReadServers(context.Context, *ReadRequest) (*ReadResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method ReadServers not implemented")
 }
 func (UnimplementedGiveServerServiceServer) mustEmbedUnimplementedGiveServerServiceServer() {}
 func (UnimplementedGiveServerServiceServer) testEmbeddedByValue()                           {}
@@ -86,20 +102,38 @@ func RegisterGiveServerServiceServer(s grpc.ServiceRegistrar, srv GiveServerServ
 	s.RegisterService(&GiveServerService_ServiceDesc, srv)
 }
 
-func _GiveServerService_GiveServers_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(GiveServersRequest)
+func _GiveServerService_WriteServers_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(WriteRequest)
 	if err := dec(in); err != nil {
 		return nil, err
 	}
 	if interceptor == nil {
-		return srv.(GiveServerServiceServer).GiveServers(ctx, in)
+		return srv.(GiveServerServiceServer).WriteServers(ctx, in)
 	}
 	info := &grpc.UnaryServerInfo{
 		Server:     srv,
-		FullMethod: GiveServerService_GiveServers_FullMethodName,
+		FullMethod: GiveServerService_WriteServers_FullMethodName,
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(GiveServerServiceServer).GiveServers(ctx, req.(*GiveServersRequest))
+		return srv.(GiveServerServiceServer).WriteServers(ctx, req.(*WriteRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _GiveServerService_ReadServers_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ReadRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(GiveServerServiceServer).ReadServers(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: GiveServerService_ReadServers_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(GiveServerServiceServer).ReadServers(ctx, req.(*ReadRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
@@ -112,8 +146,12 @@ var GiveServerService_ServiceDesc = grpc.ServiceDesc{
 	HandlerType: (*GiveServerServiceServer)(nil),
 	Methods: []grpc.MethodDesc{
 		{
-			MethodName: "GiveServers",
-			Handler:    _GiveServerService_GiveServers_Handler,
+			MethodName: "WriteServers",
+			Handler:    _GiveServerService_WriteServers_Handler,
+		},
+		{
+			MethodName: "ReadServers",
+			Handler:    _GiveServerService_ReadServers_Handler,
 		},
 	},
 	Streams:  []grpc.StreamDesc{},

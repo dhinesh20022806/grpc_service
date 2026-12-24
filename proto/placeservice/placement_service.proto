@@ -6,35 +6,28 @@ package placementservice;
 option go_package = "github.com/dhinesh20022806/grpc_service/proto/gen;genpb";
 
 
-message GiveServersRequest {
+
+message WriteRequest {
     string objectID = 1;
 }
 
 
-enum ServerStatus {
-    SERVER_STATUS_DOWN = 0;
-    SERVER_STATUS_RUNNING = 1;
-}
-
-enum ServerDesignation {
-    SERVER_LEADER = 0;
-    SERVER_FOLLOWER = 1;
-}
-
-message Servers {
-    string NodeAddress = 1;
-    ServerDesignation Designation = 2;
-    ServerStatus Status = 3;
-}
-
-
-message GiveServersResponse {
-    repeated Servers server = 1;
+message WriteResponse {
+    string server = 1;
     int64 publicHash = 2;
+}
+
+message ReadRequest {
+    string objectID = 1;
+}
+
+message ReadResponse {
+    string server = 1;
 }
 
 
 service GiveServerService {
-    rpc GiveServers(GiveServersRequest) returns (GiveServersResponse);
+    rpc WriteServers(WriteRequest) returns (WriteResponse);
+    rpc ReadServers(ReadRequest) returns (ReadResponse);
 }
 

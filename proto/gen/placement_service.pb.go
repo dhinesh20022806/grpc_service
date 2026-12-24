@@ -21,119 +21,27 @@ const (
 	_ = protoimpl.EnforceVersion(protoimpl.MaxVersion - 20)
 )
 
-type ServerStatus int32
-
-const (
-	ServerStatus_SERVER_STATUS_DOWN    ServerStatus = 0
-	ServerStatus_SERVER_STATUS_RUNNING ServerStatus = 1
-)
-
-// Enum value maps for ServerStatus.
-var (
-	ServerStatus_name = map[int32]string{
-		0: "SERVER_STATUS_DOWN",
-		1: "SERVER_STATUS_RUNNING",
-	}
-	ServerStatus_value = map[string]int32{
-		"SERVER_STATUS_DOWN":    0,
-		"SERVER_STATUS_RUNNING": 1,
-	}
-)
-
-func (x ServerStatus) Enum() *ServerStatus {
-	p := new(ServerStatus)
-	*p = x
-	return p
-}
-
-func (x ServerStatus) String() string {
-	return protoimpl.X.EnumStringOf(x.Descriptor(), protoreflect.EnumNumber(x))
-}
-
-func (ServerStatus) Descriptor() protoreflect.EnumDescriptor {
-	return file_placement_service_proto_enumTypes[0].Descriptor()
-}
-
-func (ServerStatus) Type() protoreflect.EnumType {
-	return &file_placement_service_proto_enumTypes[0]
-}
-
-func (x ServerStatus) Number() protoreflect.EnumNumber {
-	return protoreflect.EnumNumber(x)
-}
-
-// Deprecated: Use ServerStatus.Descriptor instead.
-func (ServerStatus) EnumDescriptor() ([]byte, []int) {
-	return file_placement_service_proto_rawDescGZIP(), []int{0}
-}
-
-type ServerDesignation int32
-
-const (
-	ServerDesignation_SERVER_LEADER   ServerDesignation = 0
-	ServerDesignation_SERVER_FOLLOWER ServerDesignation = 1
-)
-
-// Enum value maps for ServerDesignation.
-var (
-	ServerDesignation_name = map[int32]string{
-		0: "SERVER_LEADER",
-		1: "SERVER_FOLLOWER",
-	}
-	ServerDesignation_value = map[string]int32{
-		"SERVER_LEADER":   0,
-		"SERVER_FOLLOWER": 1,
-	}
-)
-
-func (x ServerDesignation) Enum() *ServerDesignation {
-	p := new(ServerDesignation)
-	*p = x
-	return p
-}
-
-func (x ServerDesignation) String() string {
-	return protoimpl.X.EnumStringOf(x.Descriptor(), protoreflect.EnumNumber(x))
-}
-
-func (ServerDesignation) Descriptor() protoreflect.EnumDescriptor {
-	return file_placement_service_proto_enumTypes[1].Descriptor()
-}
-
-func (ServerDesignation) Type() protoreflect.EnumType {
-	return &file_placement_service_proto_enumTypes[1]
-}
-
-func (x ServerDesignation) Number() protoreflect.EnumNumber {
-	return protoreflect.EnumNumber(x)
-}
-
-// Deprecated: Use ServerDesignation.Descriptor instead.
-func (ServerDesignation) EnumDescriptor() ([]byte, []int) {
-	return file_placement_service_proto_rawDescGZIP(), []int{1}
-}
-
-type GiveServersRequest struct {
+type WriteRequest struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	ObjectID      string                 `protobuf:"bytes,1,opt,name=objectID,proto3" json:"objectID,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
 
-func (x *GiveServersRequest) Reset() {
-	*x = GiveServersRequest{}
+func (x *WriteRequest) Reset() {
+	*x = WriteRequest{}
 	mi := &file_placement_service_proto_msgTypes[0]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
 
-func (x *GiveServersRequest) String() string {
+func (x *WriteRequest) String() string {
 	return protoimpl.X.MessageStringOf(x)
 }
 
-func (*GiveServersRequest) ProtoMessage() {}
+func (*WriteRequest) ProtoMessage() {}
 
-func (x *GiveServersRequest) ProtoReflect() protoreflect.Message {
+func (x *WriteRequest) ProtoReflect() protoreflect.Message {
 	mi := &file_placement_service_proto_msgTypes[0]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
@@ -145,101 +53,41 @@ func (x *GiveServersRequest) ProtoReflect() protoreflect.Message {
 	return mi.MessageOf(x)
 }
 
-// Deprecated: Use GiveServersRequest.ProtoReflect.Descriptor instead.
-func (*GiveServersRequest) Descriptor() ([]byte, []int) {
+// Deprecated: Use WriteRequest.ProtoReflect.Descriptor instead.
+func (*WriteRequest) Descriptor() ([]byte, []int) {
 	return file_placement_service_proto_rawDescGZIP(), []int{0}
 }
 
-func (x *GiveServersRequest) GetObjectID() string {
+func (x *WriteRequest) GetObjectID() string {
 	if x != nil {
 		return x.ObjectID
 	}
 	return ""
 }
 
-type Servers struct {
+type WriteResponse struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
-	NodeAddress   string                 `protobuf:"bytes,1,opt,name=NodeAddress,proto3" json:"NodeAddress,omitempty"`
-	Designation   ServerDesignation      `protobuf:"varint,2,opt,name=Designation,proto3,enum=placementservice.ServerDesignation" json:"Designation,omitempty"`
-	Status        ServerStatus           `protobuf:"varint,3,opt,name=Status,proto3,enum=placementservice.ServerStatus" json:"Status,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *Servers) Reset() {
-	*x = Servers{}
-	mi := &file_placement_service_proto_msgTypes[1]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *Servers) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*Servers) ProtoMessage() {}
-
-func (x *Servers) ProtoReflect() protoreflect.Message {
-	mi := &file_placement_service_proto_msgTypes[1]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use Servers.ProtoReflect.Descriptor instead.
-func (*Servers) Descriptor() ([]byte, []int) {
-	return file_placement_service_proto_rawDescGZIP(), []int{1}
-}
-
-func (x *Servers) GetNodeAddress() string {
-	if x != nil {
-		return x.NodeAddress
-	}
-	return ""
-}
-
-func (x *Servers) GetDesignation() ServerDesignation {
-	if x != nil {
-		return x.Designation
-	}
-	return ServerDesignation_SERVER_LEADER
-}
-
-func (x *Servers) GetStatus() ServerStatus {
-	if x != nil {
-		return x.Status
-	}
-	return ServerStatus_SERVER_STATUS_DOWN
-}
-
-type GiveServersResponse struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	Server        []*Servers             `protobuf:"bytes,1,rep,name=server,proto3" json:"server,omitempty"`
+	Server        string                 `protobuf:"bytes,1,opt,name=server,proto3" json:"server,omitempty"`
 	PublicHash    int64                  `protobuf:"varint,2,opt,name=publicHash,proto3" json:"publicHash,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
 
-func (x *GiveServersResponse) Reset() {
-	*x = GiveServersResponse{}
-	mi := &file_placement_service_proto_msgTypes[2]
+func (x *WriteResponse) Reset() {
+	*x = WriteResponse{}
+	mi := &file_placement_service_proto_msgTypes[1]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
 
-func (x *GiveServersResponse) String() string {
+func (x *WriteResponse) String() string {
 	return protoimpl.X.MessageStringOf(x)
 }
 
-func (*GiveServersResponse) ProtoMessage() {}
+func (*WriteResponse) ProtoMessage() {}
 
-func (x *GiveServersResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_placement_service_proto_msgTypes[2]
+func (x *WriteResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_placement_service_proto_msgTypes[1]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -250,49 +98,132 @@ func (x *GiveServersResponse) ProtoReflect() protoreflect.Message {
 	return mi.MessageOf(x)
 }
 
-// Deprecated: Use GiveServersResponse.ProtoReflect.Descriptor instead.
-func (*GiveServersResponse) Descriptor() ([]byte, []int) {
-	return file_placement_service_proto_rawDescGZIP(), []int{2}
+// Deprecated: Use WriteResponse.ProtoReflect.Descriptor instead.
+func (*WriteResponse) Descriptor() ([]byte, []int) {
+	return file_placement_service_proto_rawDescGZIP(), []int{1}
 }
 
-func (x *GiveServersResponse) GetServer() []*Servers {
+func (x *WriteResponse) GetServer() string {
 	if x != nil {
 		return x.Server
 	}
-	return nil
+	return ""
 }
 
-func (x *GiveServersResponse) GetPublicHash() int64 {
+func (x *WriteResponse) GetPublicHash() int64 {
 	if x != nil {
 		return x.PublicHash
 	}
 	return 0
 }
 
+type ReadRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	ObjectID      string                 `protobuf:"bytes,1,opt,name=objectID,proto3" json:"objectID,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ReadRequest) Reset() {
+	*x = ReadRequest{}
+	mi := &file_placement_service_proto_msgTypes[2]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ReadRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ReadRequest) ProtoMessage() {}
+
+func (x *ReadRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_placement_service_proto_msgTypes[2]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ReadRequest.ProtoReflect.Descriptor instead.
+func (*ReadRequest) Descriptor() ([]byte, []int) {
+	return file_placement_service_proto_rawDescGZIP(), []int{2}
+}
+
+func (x *ReadRequest) GetObjectID() string {
+	if x != nil {
+		return x.ObjectID
+	}
+	return ""
+}
+
+type ReadResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Server        string                 `protobuf:"bytes,1,opt,name=server,proto3" json:"server,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ReadResponse) Reset() {
+	*x = ReadResponse{}
+	mi := &file_placement_service_proto_msgTypes[3]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ReadResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ReadResponse) ProtoMessage() {}
+
+func (x *ReadResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_placement_service_proto_msgTypes[3]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ReadResponse.ProtoReflect.Descriptor instead.
+func (*ReadResponse) Descriptor() ([]byte, []int) {
+	return file_placement_service_proto_rawDescGZIP(), []int{3}
+}
+
+func (x *ReadResponse) GetServer() string {
+	if x != nil {
+		return x.Server
+	}
+	return ""
+}
+
 var File_placement_service_proto protoreflect.FileDescriptor
 
 const file_placement_service_proto_rawDesc = "" +
 	"\n" +
-	"\x17placement_service.proto\x12\x10placementservice\"0\n" +
-	"\x12GiveServersRequest\x12\x1a\n" +
-	"\bobjectID\x18\x01 \x01(\tR\bobjectID\"\xaa\x01\n" +
-	"\aServers\x12 \n" +
-	"\vNodeAddress\x18\x01 \x01(\tR\vNodeAddress\x12E\n" +
-	"\vDesignation\x18\x02 \x01(\x0e2#.placementservice.ServerDesignationR\vDesignation\x126\n" +
-	"\x06Status\x18\x03 \x01(\x0e2\x1e.placementservice.ServerStatusR\x06Status\"h\n" +
-	"\x13GiveServersResponse\x121\n" +
-	"\x06server\x18\x01 \x03(\v2\x19.placementservice.ServersR\x06server\x12\x1e\n" +
+	"\x17placement_service.proto\x12\x10placementservice\"*\n" +
+	"\fWriteRequest\x12\x1a\n" +
+	"\bobjectID\x18\x01 \x01(\tR\bobjectID\"G\n" +
+	"\rWriteResponse\x12\x16\n" +
+	"\x06server\x18\x01 \x01(\tR\x06server\x12\x1e\n" +
 	"\n" +
 	"publicHash\x18\x02 \x01(\x03R\n" +
-	"publicHash*A\n" +
-	"\fServerStatus\x12\x16\n" +
-	"\x12SERVER_STATUS_DOWN\x10\x00\x12\x19\n" +
-	"\x15SERVER_STATUS_RUNNING\x10\x01*;\n" +
-	"\x11ServerDesignation\x12\x11\n" +
-	"\rSERVER_LEADER\x10\x00\x12\x13\n" +
-	"\x0fSERVER_FOLLOWER\x10\x012o\n" +
-	"\x11GiveServerService\x12Z\n" +
-	"\vGiveServers\x12$.placementservice.GiveServersRequest\x1a%.placementservice.GiveServersResponseB9Z7github.com/dhinesh20022806/grpc_service/proto/gen;genpbb\x06proto3"
+	"publicHash\")\n" +
+	"\vReadRequest\x12\x1a\n" +
+	"\bobjectID\x18\x01 \x01(\tR\bobjectID\"&\n" +
+	"\fReadResponse\x12\x16\n" +
+	"\x06server\x18\x01 \x01(\tR\x06server2\xb2\x01\n" +
+	"\x11GiveServerService\x12O\n" +
+	"\fWriteServers\x12\x1e.placementservice.WriteRequest\x1a\x1f.placementservice.WriteResponse\x12L\n" +
+	"\vReadServers\x12\x1d.placementservice.ReadRequest\x1a\x1e.placementservice.ReadResponseB9Z7github.com/dhinesh20022806/grpc_service/proto/gen;genpbb\x06proto3"
 
 var (
 	file_placement_service_proto_rawDescOnce sync.Once
@@ -306,26 +237,23 @@ func file_placement_service_proto_rawDescGZIP() []byte {
 	return file_placement_service_proto_rawDescData
 }
 
-var file_placement_service_proto_enumTypes = make([]protoimpl.EnumInfo, 2)
-var file_placement_service_proto_msgTypes = make([]protoimpl.MessageInfo, 3)
+var file_placement_service_proto_msgTypes = make([]protoimpl.MessageInfo, 4)
 var file_placement_service_proto_goTypes = []any{
-	(ServerStatus)(0),           // 0: placementservice.ServerStatus
-	(ServerDesignation)(0),      // 1: placementservice.ServerDesignation
-	(*GiveServersRequest)(nil),  // 2: placementservice.GiveServersRequest
-	(*Servers)(nil),             // 3: placementservice.Servers
-	(*GiveServersResponse)(nil), // 4: placementservice.GiveServersResponse
+	(*WriteRequest)(nil),  // 0: placementservice.WriteRequest
+	(*WriteResponse)(nil), // 1: placementservice.WriteResponse
+	(*ReadRequest)(nil),   // 2: placementservice.ReadRequest
+	(*ReadResponse)(nil),  // 3: placementservice.ReadResponse
 }
 var file_placement_service_proto_depIdxs = []int32{
-	1, // 0: placementservice.Servers.Designation:type_name -> placementservice.ServerDesignation
-	0, // 1: placementservice.Servers.Status:type_name -> placementservice.ServerStatus
-	3, // 2: placementservice.GiveServersResponse.server:type_name -> placementservice.Servers
-	2, // 3: placementservice.GiveServerService.GiveServers:input_type -> placementservice.GiveServersRequest
-	4, // 4: placementservice.GiveServerService.GiveServers:output_type -> placementservice.GiveServersResponse
-	4, // [4:5] is the sub-list for method output_type
-	3, // [3:4] is the sub-list for method input_type
-	3, // [3:3] is the sub-list for extension type_name
-	3, // [3:3] is the sub-list for extension extendee
-	0, // [0:3] is the sub-list for field type_name
+	0, // 0: placementservice.GiveServerService.WriteServers:input_type -> placementservice.WriteRequest
+	2, // 1: placementservice.GiveServerService.ReadServers:input_type -> placementservice.ReadRequest
+	1, // 2: placementservice.GiveServerService.WriteServers:output_type -> placementservice.WriteResponse
+	3, // 3: placementservice.GiveServerService.ReadServers:output_type -> placementservice.ReadResponse
+	2, // [2:4] is the sub-list for method output_type
+	0, // [0:2] is the sub-list for method input_type
+	0, // [0:0] is the sub-list for extension type_name
+	0, // [0:0] is the sub-list for extension extendee
+	0, // [0:0] is the sub-list for field type_name
 }
 
 func init() { file_placement_service_proto_init() }
@@ -338,14 +266,13 @@ func file_placement_service_proto_init() {
 		File: protoimpl.DescBuilder{
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_placement_service_proto_rawDesc), len(file_placement_service_proto_rawDesc)),
-			NumEnums:      2,
-			NumMessages:   3,
+			NumEnums:      0,
+			NumMessages:   4,
 			NumExtensions: 0,
 			NumServices:   1,
 		},
 		GoTypes:           file_placement_service_proto_goTypes,
 		DependencyIndexes: file_placement_service_proto_depIdxs,
-		EnumInfos:         file_placement_service_proto_enumTypes,
 		MessageInfos:      file_placement_service_proto_msgTypes,
 	}.Build()
 	File_placement_service_proto = out.File
