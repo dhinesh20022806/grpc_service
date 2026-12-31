@@ -68,7 +68,7 @@ func (x *WriteRequest) GetObjectID() string {
 type WriteResponse struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	Server        string                 `protobuf:"bytes,1,opt,name=server,proto3" json:"server,omitempty"`
-	PublicHash    int64                  `protobuf:"varint,2,opt,name=publicHash,proto3" json:"publicHash,omitempty"`
+	PublicHash    uint64                 `protobuf:"varint,2,opt,name=publicHash,proto3" json:"publicHash,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -110,7 +110,7 @@ func (x *WriteResponse) GetServer() string {
 	return ""
 }
 
-func (x *WriteResponse) GetPublicHash() int64 {
+func (x *WriteResponse) GetPublicHash() uint64 {
 	if x != nil {
 		return x.PublicHash
 	}
@@ -215,7 +215,7 @@ const file_placement_service_proto_rawDesc = "" +
 	"\rWriteResponse\x12\x16\n" +
 	"\x06server\x18\x01 \x01(\tR\x06server\x12\x1e\n" +
 	"\n" +
-	"publicHash\x18\x02 \x01(\x03R\n" +
+	"publicHash\x18\x02 \x01(\x04R\n" +
 	"publicHash\")\n" +
 	"\vReadRequest\x12\x1a\n" +
 	"\bobjectID\x18\x01 \x01(\tR\bobjectID\"&\n" +

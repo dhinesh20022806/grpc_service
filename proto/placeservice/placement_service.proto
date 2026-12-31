@@ -14,7 +14,7 @@ message WriteRequest {
 
 message WriteResponse {
     string server = 1;
-    int64 publicHash = 2;
+    uint64 publicHash = 2;
 }
 
 message ReadRequest {
